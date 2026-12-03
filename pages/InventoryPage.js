@@ -13,6 +13,7 @@ class InventoryPage {
     // data-test="add-to-cart-sauce-labs-backpack" -> chuyển tên thành slug
     const slug = productName.toLowerCase().replace(/ /g, '-');
     await this.page.locator(`[data-test="add-to-cart-${slug}"]`).click();
+    await this.page.locator(`[data-test="remove-${slug}"]`).waitFor({ state: 'visible' });
   }
 
   async getCartCount() {

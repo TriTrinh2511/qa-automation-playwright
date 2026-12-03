@@ -37,8 +37,12 @@ test.describe('Login - SauceDemo', () => {
 
   test('username để trống', async ({ page }) => {
     const loginPage = new LoginPage(page);
-
+    
     await loginPage.goto();
     await loginPage.login('', users.standard.password);
+
+    await expect(loginPage.errorMessage).toContainText(
+      'Username is required'
+    );
   });
 }); 
