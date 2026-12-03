@@ -17,7 +17,7 @@ test.describe('Giỏ hàng - SauceDemo', () => {
     await inventoryPage.addProductToCart(products.backpack);
     await inventoryPage.addProductToCart(products.bikeLight);
 
-    await expect(inventoryPage.cartBadge).toHaveText('2')
+    await expect(inventoryPage.cartBadge).toHaveText('2');
   });
 
   test('vào giỏ thấy đúng 2 sản phẩm vừa thêm', async ({ page }) => {
@@ -28,7 +28,7 @@ test.describe('Giỏ hàng - SauceDemo', () => {
     await inventoryPage.addProductToCart(products.bikeLight);
     await inventoryPage.goToCart();
 
-    await expect(cartPage.cartItems).toHaveCount(2)
+    await expect(cartPage.cartItems).toHaveCount(2);
     const names = await cartPage.getItemNames();
     expect(names).toContain(products.backpack);
     expect(names).toContain(products.bikeLight);
@@ -43,7 +43,7 @@ test.describe('Giỏ hàng - SauceDemo', () => {
     await inventoryPage.goToCart();
     await cartPage.removeProduct(products.bikeLight);
 
-    await expect(cartPage.cartItems).toHaveCount(1)
+    await expect(cartPage.cartItems).toHaveCount(1);
   });
 
   test('sắp xếp Z-A thì sản phẩm đầu tiên đổi khác A-Z', async ({ page }) => {

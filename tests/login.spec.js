@@ -45,4 +45,15 @@ test.describe('Login - SauceDemo', () => {
       'Username is required'
     );
   });
+
+  test('sau khi login, tiêu đề là Products và sản phẩm đầu tiên là Backpack', async ({ page}) => {
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
+
+    await loginPage.goto();
+    await loginPage.login(users.standard.username, users.standard.password);
+
+    await expect(inventoryPage.title).toHaveText('Products');
+    await expect(page.locator('.inventory_item_name').first()).toHaveText('Sauce Labs Backpack');
+  });
 }); 
